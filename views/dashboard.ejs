@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow — Dashboard</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✓</div>
+            <span>TaskFlow</span>
+        </div>
+
+        <nav>
+            <a class="nav-link active">
+                <i class="bi bi-grid"></i>
+                Dashboard
+            </a>
+
+            <a class="nav-link">
+                <i class="bi bi-check2-square"></i>
+                My Tasks
+            </a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">
+            <i class="bi bi-box-arrow-left"></i>
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <p class="eyebrow">TASK MANAGEMENT</p>
+                <h1>Good evening 👋</h1>
+                <p class="subtitle">
+                    Let's get your tasks done today.
+                </p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">R</div>
+                <div>
+                    <strong>Rizki</strong>
+                    <small>Student</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="bi bi-list-task"></i>
+                </div>
+
+                <div>
+                    <small>Total Tasks</small>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+                <div>
+                    <small>Completed</small>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="bi bi-clock"></i>
+                </div>
+
+                <div>
+                    <small>Pending</small>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- TASK HEADER -->
+
+        <div class="tasks-header">
+
+            <div>
+                <h2>My Tasks</h2>
+                <p>Manage your daily activities.</p>
+            </div>
+
+            <button
+                class="add-task-btn"
+                data-bs-toggle="modal"
+                data-bs-target="#taskModal"
+                onclick="openCreateModal()"
+            >
+                <i class="bi bi-plus-lg"></i>
+                Add Task
+            </button>
+
+        </div>
+
+
+        <!-- TASK LIST -->
+
+        <div id="taskList" class="task-list">
+
+            <div class="loading">
+                Loading tasks...
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="modal fade" id="taskModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h5 id="modalTitle">Add New Task</h5>
+                    <p>Create a new task for yourself.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <input
+                    type="hidden"
+                    id="taskId"
+                >
+
+                <label class="form-label">
+                    Task title
+                </label>
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    class="form-control"
+                    placeholder="Contoh: Belajar Sequelize"
+                >
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-light"
+                    data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button
+                    class="add-task-btn"
+                    onclick="saveTask()">
+                    Save Task
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="/js/dashboard.js"></script>
+
+</body>
+</html>
